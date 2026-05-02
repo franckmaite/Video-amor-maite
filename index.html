@@ -1,2 +1,247 @@
 # Video-amor-maite
 Bb
+# Video-amor-maite
+Si bemol
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎬 Nossa história em filme - Pra você, MAITE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0a1a 0%, #000000 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+            padding: 20px;
+        }
+
+        .movie-container {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 48px;
+            padding: 20px 20px 30px 20px;
+            box-shadow: 0 0 0 2px #ffb347, 0 0 0 5px rgba(255, 100, 150, 0.4);
+        }
+
+        .video-wrapper {
+            background: #000;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.6);
+            margin-bottom: 20px;
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .btn-cinema {
+            background: linear-gradient(135deg, #ffb347, #ff6b81);
+            border: none;
+            color: #2d0a1a;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 12px 28px;
+            margin: 10px auto 0;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: fit-content;
+            font-family: inherit;
+            box-shadow: 0 6px 0 #8b3c4a;
+        }
+
+        .btn-cinema:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #8b3c4a;
+        }
+
+        .credits-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #01010f, #000000);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s linear 0.4s, opacity 0.6s ease;
+        }
+
+        .credits-screen.active {
+            visibility: visible;
+            opacity: 1;
+            transition: visibility 0s linear 0s, opacity 0.6s ease;
+        }
+
+        .scroll-area {
+            position: relative;
+            width: 88%;
+            max-width: 750px;
+            height: 88%;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .text-credits {
+            position: absolute;
+            bottom: -20%;
+            left: 5%;
+            width: 90%;
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #fff3cf;
+            text-shadow: 0 0 12px #ff3366;
+            line-height: 1.6;
+            animation: scrollUpSlow 32s linear forwards;
+            font-family: 'Poppins', 'Courier New', cursive;
+            padding: 20px 10px;
+        }
+
+        @keyframes scrollUpSlow {
+            0% { bottom: -25%; opacity: 0.7; }
+            8% { opacity: 1; }
+            92% { opacity: 1; }
+            100% { bottom: 110%; opacity: 0; }
+        }
+
+        .text-credits p {
+            margin-bottom: 28px;
+            font-size: 1.5rem;
+        }
+
+        .text-credits .final {
+            margin-top: 20px;
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #ffb7c5;
+        }
+
+        .close-credits {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: rgba(255,255,200,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid #ffb347;
+            color: #ffd966;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            z-index: 4000;
+        }
+
+        @media (max-width: 650px) {
+            .text-credits p { font-size: 1.1rem; }
+            .text-credits .final { font-size: 1.3rem; }
+            .btn-cinema { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="movie-container">
+    <div class="video-wrapper">
+        <video id="meuVideo" controls preload="auto">
+            <source src="VID-20260421-WA0013.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo.
+        </video>
+    </div>
+    <div style="text-align: center;">
+        <div class="btn-cinema" id="iniciarCreditosBtn">
+            🎬✨ ASSISTIR CRÉDITOS FINAIS ✨🎬
+        </div>
+        <div style="font-size: 0.8rem; margin-top: 12px; color: #ffcf9a;">
+            ❤️ Clique no botão após o vídeo ❤️
+        </div>
+    </div>
+</div>
+
+<div id="creditosWrapper" class="credits-screen">
+    <div class="scroll-area">
+        <div class="text-credits" id="creditosTexto">
+            <p>Em um universo tão vasto, entre bilhões de destinos cruzando caminhos diferentes...</p>
+            <p>Eu tive a sorte de encontrar você...</p>
+            <p>Não foi apenas um encontro...</p>
+            <p>Foi como se o mundo finalmente tivesse me mostrado o verdadeiro significado da felicidade...</p>
+            <p>Seu sorriso trouxe luz para os meus dias mais escuros...</p>
+            <p>Seu olhar trouxe paz para o meu coração inquieto...</p>
+            <p>Sua voz virou minha melodia favorita...</p>
+            <p>Seu abraço se tornou o único lugar onde tudo faz sentido...</p>
+            <p>Ao seu lado, os segundos se tornam eternos...</p>
+            <p>E cada instante simples se transforma em uma lembrança inesquecível...</p>
+            <p>Você chegou sem aviso...</p>
+            <p>Mas ficou como a parte mais importante da minha vida...</p>
+            <p>Você me ensinou a amar de uma forma que eu nunca imaginei ser possível...</p>
+            <p>Me mostrou que o amor verdadeiro existe...</p>
+            <p>E que ele pode ser lindo, intenso e infinito...</p>
+            <p>Nos seus braços encontrei meu lar...</p>
+            <p>No seu coração encontrei meu destino...</p>
+            <p>E na sua existência encontrei minha maior bênção...</p>
+            <p>Cada risada sua é um presente...</p>
+            <p>Cada momento seu é um tesouro...</p>
+            <p>Cada detalhe seu faz meu coração bater mais forte...</p>
+            <p>Porque você não é apenas especial...</p>
+            <p>Você é única...</p>
+            <p>Você é a razão de tantos dos meus melhores pensamentos...</p>
+            <p>Você é o sonho mais bonito que a vida realizou...</p>
+            <p>E se eu pudesse escolher mil vezes...</p>
+            <p>Mil vezes escolheria você...</p>
+            <p>Hoje...</p>
+            <p>Amanhã...</p>
+            <p>E por toda eternidade...</p>
+            <p class="final">Você foi a melhor coisa que já me aconteceu na minha vida...</p>  
+            <p class="final">Obrigado por existir...</p>  
+            <p class="final">Obrigado por ser meu amor...</p>  
+            <p class="final">Eu te amo mais do que palavras poderiam explicar...</p>  
+            <p class="final">Eu te amo MAITE ❤️❤️❤️❤️❤️</p>
+        </div>
+    </div>
+    <div class="close-credits" id="fecharCreditosBtn">✖ FECHAR</div>
+</div>
+
+<script>
+    const video = document.getElementById('meuVideo');
+    const iniciarBtn = document.getElementById('iniciarCreditosBtn');
+    const creditosDiv = document.getElementById('creditosWrapper');
+    const fecharBtn = document.getElementById('fecharCreditosBtn');
+
+    iniciarBtn.addEventListener('click', () => {
+        creditosDiv.classList.add('active');
+        const textoElement = document.getElementById('creditosTexto');
+        const novoTexto = textoElement.cloneNode(true);
+        textoElement.parentNode.replaceChild(novoTexto, textoElement);
+        novoTexto.id = 'creditosTexto';
+        novoTexto.style.animation = 'none';
+        novoTexto.offsetHeight;
+        novoTexto.style.animation = 'scrollUpSlow 32s linear forwards';
+    });
+
+    fecharBtn.addEventListener('click', () => {
+        creditosDiv.classList.remove('active');
+    });
+</script>
+</body>
+                                                                </html>
